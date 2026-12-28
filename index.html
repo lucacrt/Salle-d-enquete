@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Salle d’enquête</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%94%8E%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e8e0cf;--fg:#1c1a17;--mut:#6a6254;--card:#f6f0e1;--ac:#8a5a0c;--bd:#c6b999;--red:#a3201c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1216;--fg:#e9e3d3;--mut:#93998f;--card:#171d23;--ac:#e0aa4a;--bd:#2b343c;--red:#e2554c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1216;--fg:#e9e3d3;--mut:#93998f;--card:#171d23;--ac:#e0aa4a;--bd:#2b343c;--red:#e2554c;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+main{max-width:560px;margin:0 auto;padding:0 18px 40px}
+[hidden]{display:none!important}
+h1,h2{font-family:Georgia,"Times New Roman",serif;margin:0}
+h1{font-size:2.2rem;line-height:1.1;margin:34px 0 10px}
+p{margin:0 0 .8em}
+.mut{color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.btn{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:12px 20px;font-weight:700}
+.btn.alt{background:transparent;color:var(--fg);border:1.5px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;text-align:left;border:1.5px solid var(--bd);border-radius:14px;padding:16px;background:linear-gradient(160deg,var(--card),var(--bg))}
+.tile h2{font-size:1.2rem}
+.tile.on{border-color:var(--ac)}
+.tile.soon{border-style:dashed;color:var(--mut);cursor:default}
+.note{margin-top:22px;padding:14px 16px;border:1.5px dashed var(--bd);border-radius:10px}
+ul.r{padding-left:1.2em;margin:0 0 .8em}
+ul.r li{margin-bottom:.5em}
+.top{text-align:center;padding-top:18px}
+#tm{font:700 4.4rem/1 "Courier New",monospace;letter-spacing:.02em}
+#tm.low{color:var(--red)}
+.bar{height:6px;border-radius:3px;background:var(--bd);margin:14px 0 4px;overflow:hidden}
+#bf{height:100%;background:var(--ac);width:100%;transition:width 1s linear}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.big{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:96px;border:1.5px solid var(--bd);background:var(--card);border-radius:14px;padding:14px;text-align:left}
+.big b{font-size:1.15rem}
+.big span{font-size:.85rem;color:var(--mut)}
+.big.pn{border-color:var(--red)}
+#bn{margin-top:22px;padding:14px 16px;border-left:5px solid var(--ac);background:var(--card);border-radius:4px;white-space:pre-line}
+.md{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px))}
+.md .in{max-width:560px;margin:0 auto}
+.md h2{font-size:1.5rem;margin:8px 0 14px}
+.ask{display:flex;gap:8px;margin:12px 0}
+.ask input{flex:1;min-width:0;font:700 1.15rem "Courier New",monospace;padding:12px;border:1.5px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)}
+.pb{font-size:1.05rem}
+.hn{padding:10px 14px;border-left:4px solid var(--ac);margin-bottom:10px;background:var(--card);border-radius:3px}
+.sol{border-left-color:var(--red);font-weight:700}
+.stars{font-size:2.6rem;color:var(--ac);letter-spacing:.1em}
+.chat p{font-family:"Courier New",monospace;font-size:.95rem}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:8px;background:var(--card);font:inherit;color:inherit;cursor:pointer}
+.opt[aria-pressed="true"]{border-color:var(--ac);background:var(--ac);color:var(--bg)}
+.bad{color:var(--red)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;max-width:90vw;transition:.2s;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#toast,#bf{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+<h1>Salle d’enquête</h1>
+<p class="mut">L’application qui mène le jeu : chrono, indices, machines. Vos cartes restent sur la table.</p>
+<div class="tiles">
+<button class="tile on" id="g1"><h2>Dernière transmission</h2><span class="mut">Thriller · 2 joueurs · 60 min</span></button>
+<div class="tile soon"><h2>Bientôt</h2><span>Prochain dossier</span></div>
+</div>
+<div class="note">Un seul dossier est disponible pour le moment. D’autres enquêtes arriveront… 😉</div>
+</section>
+
+<section id="intro" hidden>
+<h1>Dernière transmission</h1>
+<ul class="r">
+<li>Posez la carte 01 au centre de la table, texte visible. Les autres cartes forment une pioche, face cachée.</li>
+<li>Quand une carte montre un numéro rouge, piochez la carte portant ce numéro. Deux objets qui se complètent : additionnez leurs pastilles.</li>
+<li>Une carte « Machine » vous renvoie ici : touchez « Machine » et entrez son numéro.</li>
+<li>Bloqués ? « Indice » : entrez le numéro de la carte qui vous pose problème.</li>
+<li>Une carte « Pénalité » vous demande de toucher « Pénalité ».</li>
+</ul>
+<p>Un joueur lit la carte 01 à voix haute, puis lance le compte à rebours.</p>
+<div class="row"><button class="btn" id="go">Lancer le compte à rebours</button><button class="btn alt" id="rs" hidden>Recommencer</button><button class="btn alt" id="bk">Retour</button></div>
+</section>
+
+<section id="game" hidden>
+<div class="top"><div id="tm">60:00</div><div class="bar"><div id="bf"></div></div><span class="mut" id="ps">Dernière transmission</span></div>
+<div class="grid">
+<button class="big" id="bi"><b>Indice</b><span>Par numéro de carte</span></button>
+<button class="big" id="bm"><b>Machine</b><span>Codes, téléphone</span></button>
+<button class="big pn" id="bp"><b>Pénalité</b><span>Perdre du temps</span></button>
+<button class="big" id="br"><b>Revoir</b><span>Indices déjà reçus</span></button>
+</div>
+<div id="bn"></div>
+<div class="row"><button class="btn alt" id="pz">Pause</button><button class="btn alt" id="mn">Menu</button></div>
+</section>
+
+<section id="end" hidden>
+<h1>Dossier clos</h1>
+<div class="stars" id="st"></div>
+<div id="sc"></div>
+<div class="chat" id="fm"></div>
+<div class="row"><button class="btn" id="tx">Machine 37 : transmission</button><button class="btn alt" id="rp">Rejouer</button><button class="btn alt" id="eh">Retour aux dossiers</button></div>
+</section>
+</main>
+
+<div class="md" id="md" hidden><div class="in"><button class="btn alt" id="mx">Fermer</button><h2 id="mt"></h2><div id="mb"></div></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+const HINTS={
+"02":["Le Glasgow comporte trois volets : yeux, verbal, moteur.","Ouverture à la voix = 3, mots inappropriés = 3, localise la douleur = 5.","Code : 335 (E3, V3, M5)."],
+"08":["Le patient est seul à connaître ce code. Gagnez sa confiance.","C’est une date qu’il a murmurée : le jour, puis le mois.","Code : 1303."],
+"09":["Regardez ce que la carte d’étudiant dit de lui.","Une date de naissance : le jour, puis le mois.","Code : 1409."],
+"14":["Confrontez chaque version aux heures du ticket, du reçu et des messages du téléphone.","Un message envoyé à 21h38 peut-il venir de quelqu’un qui est parti à 21h30 ?","Version 2."],
+"22":["Mettez les heures des deux rapports côte à côte : cherchez celle qui n’a pas bougé.","La fiche de l’hôpital dit-elle qu’il est arrivé mort ?","Heure réelle de l’alarme : 0352."],
+"26":["Deux objets de cette pochette se complètent.","Qui porte le matricule 31 ? Additionnez les pastilles des deux objets.","11 + 18 = 29 : piochez la carte 29."],
+"27":["ISBAR est une façon d’ordonner une transmission : relisez la note de Théo.","Identification, Situation, Antécédents, Évaluation, Recommandation : trouvez quelle ligne est laquelle.","Ordre : CEDBA. Le code du mémo est alors 29164."],
+"31":["Florian donne le code à qui sait faire une transmission correcte (carte 27).","Entrez l’ordre ISBAR des lignes de la carte 27 dans la Machine 27.","Code : 29164."],
+"33":["Le pied de page du rapport blanc, la fiche d’hôpital et le mémo donnent les dates.","Commencez par l’appel au 144 : la fiche d’hôpital donne la suite.","Ordre : CADBE."],
+"34":["Regardez le début de chaque paragraphe.","Lisez-le de haut en bas.","Le mot est VIVANT."]};
+const MACH={
+"02":{t:"Fiche Glasgow",d:"Évaluez le patient et entrez les trois valeurs, dans l’ordre : yeux, verbal, moteur.",l:"Trois chiffres",c:"335",ok:"Évaluation validée. Le patient reprend conscience.\nPiochez la carte 06."},
+"08":{t:"Cadenas de la pochette",d:"Cadenas à 4 chiffres.",l:"Code à 4 chiffres",c:"1303",ok:"Le cadenas s’ouvre.\nPiochez la carte 20."},
+"22":{t:"Heure réelle de l’alarme",d:"Quelle est l’heure réelle de l’alarme ? Quatre chiffres : heures puis minutes.",l:"hhmm",c:"0352",ok:"Le journal du 144 confirme.\nPiochez la carte 28.",f:"a"},
+"27":{t:"Fiche de cours",d:"Entrez l’ordre des cinq lignes pour une transmission ISBAR correcte, avec leurs lettres, de la première à la dernière.",l:"Cinq lettres",c:"CEDBA",ok:"Transmission validée.\nLe code du mémo est 29164.\nEntrez-le dans la Machine 31."},
+"33":{t:"Reconstituer la nuit",d:"Entrez l’ordre chronologique des cinq événements, avec leurs lettres, du plus ancien au plus récent.",l:"Cinq lettres",c:"CADBE",ok:"L’enveloppe s’ouvre.\nPiochez la carte 34."},
+"34":{t:"Le mot caché",d:"Un mot se cache dans la lettre.",l:"Le mot",c:"VIVANT",end:1}};
+const PH={
+memo:["Notes tapées par Théo sur son téléphone, au fil de la conversation :","THÉO : « Monsieur Vuilloud ? Théo Berset, je prépare un travail de diplôme sur les ambulances genevoises. Une question sur une vieille intervention. »","JULIEN : « D’où tenez-vous ce nom ? »","THÉO : « Des archives d’un ancien local. Il y a deux rapports qui ne disent pas la même chose. »","JULIEN : « Mon père répétait toujours une phrase… Cette fois, il faut que ça disparaisse définitivement. J’avais seize ans. Je n’ai jamais compris. Venez dans l’arrière-salle. Vous en avez parlé à quelqu’un ? »","THÉO : « Pas encore. »","JULIEN : « L’ambulancier, Rochat, il est parti le lendemain, le 14 mars. Mon père l’a payé pour qu’il disparaisse. Je ne sais rien d’autre. Vous n’auriez pas dû venir. »","Le texte s’arrête net."]};
+const FIN=["Un SMS arrive d’un numéro inconnu.","« Tu avais raison, Florian. Depuis le début. Mais tu ne sais toujours pas qui nous a donné l’ordre. »","Le patient est stabilisé. L’affaire de La Forge est entre de bonnes mains. Mais ce numéro…","Piochez la carte 37, puis touchez « Machine 37 » ci-dessous : faites votre transmission aux urgences."];
+const K="salle-enquete-hybride-1";
+const D0={s:0,p:0,pc:0,hc:0,pa:0,h:{},f:{},ph:0,mm:0,bn:"",end:0};
+let S=Object.assign({},D0);
+try{const r=localStorage.getItem(K);if(r)S=Object.assign({},D0,JSON.parse(r))}catch(e){}
+const $=s=>document.querySelector(s);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const pr=(b,t,c)=>b.appendChild(el("p",c||"",t));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2800)}
+function scr(n){["home","intro","game","end"].forEach(i=>{$("#"+i).hidden=i!==n});window.scrollTo(0,0)}
+const rem=()=>3600-Math.floor(((S.pa||Date.now())-S.s)/1000)-S.p;
+function tick(){
+if(!S.s)return;
+const r=rem(),a=Math.abs(r),t=$("#tm");
+t.textContent=(r<0?"−":"")+String(Math.floor(a/60)).padStart(2,"0")+":"+String(a%60).padStart(2,"0");
+t.classList.toggle("low",r<300);
+$("#bf").style.width=Math.max(0,Math.min(100,r/36))+"%"}
+setInterval(tick,1000);
+function pen(sec){S.p+=sec;S.pc++;save();tick()}
+function banner(){$("#bn").textContent=S.bn||"Aucune instruction pour l’instant. Piochez les cartes dont le numéro est rouge."}
+function modal(t,fn){$("#mt").textContent=t;const b=$("#mb");b.className="";b.replaceChildren();fn(b);$("#md").hidden=false;$("#md").scrollTop=0}
+$("#mx").onclick=()=>{$("#md").hidden=true;if(S.pa&&!S.end&&!$("#md").dataset.p)return;if($("#md").dataset.p){delete $("#md").dataset.p;resume()}};
+function ask(b,label,btn,cb){
+const f=el("form","ask"),i=el("input");
+i.placeholder=label;i.setAttribute("aria-label",label);i.autocomplete="off";i.autocapitalize="none";
+const s=el("button","btn",btn);s.type="submit";f.append(i,s);
+f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(v)cb(v)};
+b.appendChild(f);setTimeout(()=>i.focus(),50)}
+function typed(b,lines,cls,after){
+const ps=lines.map(()=>{const p=el("p",cls||"","");b.appendChild(p);return p});
+const all=()=>lines.forEach((t,k)=>{ps[k].textContent=t});
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){all();if(after)after();return}
+let i=0,c=0;
+const sk=el("button","btn alt","Tout afficher");b.appendChild(sk);
+const done=()=>{clearInterval(iv);all();sk.remove();if(after)after()};
+sk.onclick=done;
+const iv=setInterval(()=>{if(i>=lines.length){done();return}c+=2;ps[i].textContent=lines[i].slice(0,c);if(c>=lines[i].length){i++;c=0}},22)}
+function chk(){if(S.f.a&&S.f.m&&!S.f.t){S.f.t=1;return"\nPiochez aussi la carte 33 : reconstituez la nuit."}return""}
+function win(t,m){m+=chk();S.bn=m;save();banner();modal(t,b=>m.split("\n").forEach(l=>pr(b,l,"pb")))}
+function hint(n){
+modal("Indice · carte "+n,b=>{
+const H=HINTS[n];
+if(!H){pr(b,"Pas d’indice pour cette carte. Vérifiez le numéro, ou cherchez sur les cartes déjà posées.");return}
+const l=S.h[n]||0;
+for(let i=0;i<l;i++)pr(b,H[i],"hn"+(i===2?" sol":""));
+if(l<3){const x=el("button","btn",l===0?"Demander un indice":l===2?"Voir la solution":"Un autre indice");x.onclick=()=>{S.h[n]=l+1;S.hc++;save();hint(n)};b.appendChild(x)}})}
+function mach(n){
+if(n==="09")return phone();
+if(n==="31")return memo();
+if(n==="14")return choice();
+const M=MACH[n];
+if(!M){toast("Cette carte n’a pas de machine.");return}
+modal("Machine "+n+" · "+M.t,b=>{
+pr(b,M.d);
+ask(b,M.l,"Valider",v=>{
+if(v.toUpperCase().replace(/\s/g,"")===M.c){if(M.f)S.f[M.f]=1;if(M.end)return fin();win(M.t,M.ok)}
+else{pen(60);toast("Incorrect : −1 min")}})})}
+function choice(){
+modal("Machine 14 · Le patient",b=>{
+pr(b,"Théo vous regarde : quelle version de sa soirée annoncez-vous ?");
+[1,2,3].forEach(v=>{const x=el("button","btn alt","Version "+v);x.style.margin="0 8px 8px 0";x.onclick=()=>{
+if(v===2)win("Le patient","Théo vous regarde longuement. Il vous fait confiance.\nPiochez la carte 15.");
+else{pen(120);S.bn="Le patient se ferme et détourne le regard : −2 minutes.";save();banner();win("Le patient","Le patient se ferme et détourne le regard.\nVous perdez sa confiance : −2 minutes.")}};b.appendChild(x)})})}
+function phone(){
+modal("Machine 09 · Téléphone de Théo",b=>{
+if(S.ph){pr(b,"Le téléphone est déjà déverrouillé.","pb");pr(b,"Piochez la carte 10.","pb");return}
+pr(b,"Écran verrouillé. Sur le pavé numérique, des traces de doigts sont bien visibles sur 1, 4, 0 et 9.");
+ask(b,"Code à 4 chiffres","Déverrouiller",v=>{
+if(v==="1409"){S.ph=1;win("Téléphone de Théo","Le téléphone se déverrouille.\nPiochez la carte 10.")}
+else{pen(60);toast("Code incorrect : −1 min")}})})}
+function memo(){
+modal("Machine 31 · Mémo de Théo",b=>{
+if(!S.mm){
+pr(b,"Mémo protégé par un code à 5 chiffres.");
+ask(b,"Code à 5 chiffres","Lire",v=>{
+if(v==="29164"){S.mm=1;S.f.m=1;const x=chk();if(x){S.bn=x.trim();banner()}save();memo()}
+else{pen(60);toast("Code incorrect : −1 min")}});return}
+b.className="chat";typed(b,PH.memo,"",()=>{if(S.f.t)pr(b,"Piochez la carte 33.","pb")})})}
+function revoir(){
+modal("Revoir",b=>{
+const ks=Object.keys(S.h).filter(k=>S.h[k]>0);
+if(!ks.length&&!S.mm)pr(b,"Rien à revoir pour l’instant.");
+ks.forEach(k=>{pr(b,"Carte "+k,"pb");for(let i=0;i<S.h[k];i++)pr(b,HINTS[k][i],"hn"+(i===2?" sol":""))});
+if(S.mm){const x=el("button","btn alt","Mémo");x.onclick=memo;b.appendChild(x)}})}
+function fin(){
+S.end=1;S.pa=Date.now();save();$("#md").hidden=true;
+const r=rem();
+let st=r>1200?5:r>600?4:r>300?3:r>0?2:1;st=Math.max(1,st-Math.floor(S.hc/4));
+$("#st").textContent="★".repeat(st)+"☆".repeat(5-st);
+const e=3600-r,m=Math.floor(e/60),s=e%60;
+const sc=$("#sc");sc.replaceChildren();
+pr(sc,"Temps (pénalités comprises) : "+m+" min "+String(s).padStart(2,"0")+" s");
+pr(sc,"Indices demandés : "+S.hc+" · Pénalités : "+S.pc);
+const f=$("#fm");f.replaceChildren();typed(f,FIN);
+scr("end")}
+const TR=[
+["I","Identification",["Ici F. Maret, ambulance 2. J’amène Mathieu Perrin, 19 ans.","Ici l’ambulance. J’amène un homme, identité inconnue.","Ici l’ambulance de Carouge. J’amène Théo Berset, 23 ans, étudiant.","Ici la régulation. Je vous envoie un patient."],2],
+["S","Situation",["Retrouvé inconscient dans un parking, Glasgow 11, réveils brefs.","Simple malaise, plus de peur que de mal.","Arrêt cardio-respiratoire, massage en cours.","Ivresse sur la voie publique, il dort."],0],
+["A","Antécédents",["Aucun antécédent, rien à signaler.","Alcool probable, aucun antécédent connu.","Chute accidentelle, seul dans le parking.","Soirée sans alcool à La Forge, dispute avec le patron vers 21h40, retrouvé à 22h47 : pas un accident."],3],
+["É","Évaluation",["Glasgow 15, constantes normales.","Glasgow 11 à la prise en charge, réveils brefs, bilan neurologique nécessaire.","Aucun signe de gravité.","Glasgow 3, pupilles aréactives."],1],
+["R","Recommandation",["Simple observation, pas d’urgence.","Je le dépose et je repars.","Prise en charge aux urgences, bilan complet, et signalement : ce n’est pas un accident.","Renvoyez-le chez lui après un café."],2]];
+function trans(){
+modal("Machine 37 · Transmission aux urgences",b=>{
+if(S.t37){pr(b,"Transmission validée.","pb");pr(b,"Ouvrez l’enveloppe : piochez la carte 39.","pb");return}
+pr(b,"Théo arrive aux urgences. Pour chaque lettre d’ISBAR, choisissez la phrase juste.");
+const ts=[],hs=[];
+TR.forEach(([l,n,o],i)=>{
+const h=el("h3","",l+" · "+n);h.style.margin="16px 0 6px";b.appendChild(h);hs.push(h);
+const g=el("div");
+o.forEach((t,j)=>{const x=el("button","opt","ABCD"[j]+". "+t);x.setAttribute("aria-pressed","false");
+x.onclick=()=>{ts[i]=j;h.classList.remove("bad");[...g.children].forEach(y=>y.setAttribute("aria-pressed",y===x))};g.appendChild(x)});
+b.appendChild(g)});
+const m=el("p","hn","");m.hidden=true;
+const s=el("button","btn","Transmettre");
+s.onclick=()=>{
+let ko=0;
+TR.forEach((r,i)=>{const bad=ts[i]!==r[3];hs[i].classList.toggle("bad",bad);if(bad)ko++});
+if(!ko){S.t37=1;win("Transmission","Transmission validée.\nOuvrez l’enveloppe : piochez la carte 39.")}
+else{m.hidden=false;m.textContent=ko+" section(s) en rouge : reprenez-les, sans pénalité."}};
+b.append(m,s)})}
+function resume(){if(S.pa&&!S.end){S.s+=Date.now()-S.pa;S.pa=0;save();tick()}}
+function ask1(label,cb){modal(label,b=>ask(b,"Numéro de la carte","Valider",v=>cb(v.replace(/\D/g,"").padStart(2,"0"))))}
+$("#bi").onclick=()=>ask1("Indice",hint);
+$("#bm").onclick=()=>ask1("Machine",mach);
+$("#br").onclick=revoir;
+$("#bp").onclick=()=>modal("Pénalité",b=>{pr(b,"Une carte Pénalité vous l’a demandé ? Vous perdez 2 minutes.");const a=el("button","btn","Appliquer −2 min");a.style.marginRight="8px";a.onclick=()=>{pen(120);$("#md").hidden=true;toast("Pénalité : −2 min")};const c=el("button","btn alt","Annuler");c.onclick=()=>{$("#md").hidden=true};b.append(a,c)});
+$("#pz").onclick=()=>{S.pa=Date.now();save();$("#md").dataset.p="1";modal("Pause",b=>{pr(b,"Le chrono est arrêté.");const x=el("button","btn","Reprendre");x.onclick=()=>{$("#md").hidden=true;delete $("#md").dataset.p;resume()};b.appendChild(x)})};
+$("#mn").onclick=()=>{if(!S.pa&&!S.end){S.pa=Date.now();save()}scr("home")};
+$("#g1").onclick=()=>{if(S.end){scr("end");return}$("#go").textContent=S.s?"Reprendre":"Lancer le compte à rebours";$("#rs").hidden=!S.s;$("#rs").textContent="Recommencer";delete $("#rs").dataset.ok;scr("intro")};
+$("#bk").onclick=()=>scr("home");
+$("#go").onclick=()=>{if(!S.s){S=Object.assign({},D0,{s:Date.now()});save()}else resume();scr("game");banner();tick()};
+$("#rs").onclick=()=>{const r=$("#rs");if(r.dataset.ok){S=Object.assign({},D0);save();scr("home");toast("Partie effacée.");return}r.dataset.ok="1";r.textContent="Confirmer : tout effacer"};
+$("#rp").onclick=()=>{S=Object.assign({},D0);save();scr("home")};
+$("#eh").onclick=()=>scr("home");
+$("#tx").onclick=trans;
+</script>
+</body>
+</html>
