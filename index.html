@@ -112,16 +112,16 @@ ul.r li{margin-bottom:.5em}
 
 <script>
 const HINTS={
-"02":["Le Glasgow comporte trois volets : yeux, verbal, moteur.","Ouverture à la voix = 3, mots inappropriés = 3, localise la douleur = 5.","Code : 335 (E3, V3, M5)."],
-"08":["Le patient est seul à connaître ce code. Gagnez sa confiance.","C’est une date qu’il a murmurée : le jour, puis le mois.","Code : 1303."],
-"09":["Regardez ce que la carte d’étudiant dit de lui.","Une date de naissance : le jour, puis le mois.","Code : 1409."],
-"14":["Confrontez chaque version aux heures du ticket, du reçu et des messages du téléphone.","Un message envoyé à 21h38 peut-il venir de quelqu’un qui est parti à 21h30 ?","Version 2."],
-"22":["Mettez les heures des deux rapports côte à côte : cherchez celle qui n’a pas bougé.","La fiche de l’hôpital dit-elle qu’il est arrivé mort ?","Heure réelle de l’alarme : 0352."],
-"26":["Deux objets de cette pochette se complètent.","Qui porte le matricule 31 ? Additionnez les pastilles des deux objets.","11 + 18 = 29 : piochez la carte 29."],
-"27":["ISBAR est une façon d’ordonner une transmission : relisez la note de Théo.","Identification, Situation, Antécédents, Évaluation, Recommandation : trouvez quelle ligne est laquelle.","Ordre : CEDBA. Le code du mémo est alors 29164."],
-"31":["Florian donne le code à qui sait faire une transmission correcte (carte 27).","Entrez l’ordre ISBAR des lignes de la carte 27 dans la Machine 27.","Code : 29164."],
-"33":["Le pied de page du rapport blanc, la fiche d’hôpital et le mémo donnent les dates.","Commencez par l’appel au 144 : la fiche d’hôpital donne la suite.","Ordre : CADBE."],
-"34":["Regardez le début de chaque paragraphe.","Lisez-le de haut en bas.","Le mot est VIVANT."]};
+"02":["Le Glasgow comporte trois volets : yeux, verbal, moteur.","Ouverture à la voix = 3, mots inappropriés = 3, localise la douleur = 5.","Yeux : à la voix. Verbal : mots inappropriés. Moteur : localise la douleur. Cherchez ces trois valeurs dans l’échelle de Glasgow.","Code : 335 (E3, V3, M5)."],
+"08":["Le patient est seul à connaître ce code. Gagnez sa confiance.","C’est une date qu’il a murmurée : le jour, puis le mois.","Il a dit « treize, zéro, trois » : écrivez ces chiffres.","Code : 1303."],
+"09":["Regardez ce que la carte d’étudiant dit de lui.","Une date de naissance : le jour, puis le mois.","Les touches marquées sont 1, 4, 0 et 9. Sa date de naissance est le 14.09.","Code : 1409."],
+"14":["Confrontez chaque version aux heures du ticket, du reçu et des messages du téléphone.","Un message envoyé à 21h38 peut-il venir de quelqu’un qui est parti à 21h30 ?","Une version est contredite par le reçu, une autre par le message de 21h38 : il n’en reste qu’une.","Version 2."],
+"22":["Mettez les heures des deux rapports côte à côte : cherchez celle qui n’a pas bougé.","La fiche de l’hôpital dit-elle qu’il est arrivé mort ?","Le rapport blanc place le départ après l’arrivée à l’hôpital : c’est donc le jaune qui est vrai. Lisez-y l’heure de l’alarme.","Heure réelle de l’alarme : 0352."],
+"26":["Deux objets de cette pochette se complètent.","Qui porte le matricule 31 ? Additionnez les pastilles des deux objets.","Les deux pastilles sont 11 (la photo) et 18 (les notes). Additionnez-les.","11 + 18 = 29 : piochez la carte 29."],
+"27":["ISBAR est une façon d’ordonner une transmission : relisez la note de Théo.","Identification, Situation, Antécédents, Évaluation, Recommandation : trouvez quelle ligne est laquelle.","Lignes : C = identification, E = situation, D = antécédents, B = évaluation, A = recommandation.","Ordre : CEDBA. Le code du mémo est alors 29164."],
+"31":["Florian donne le code à qui sait faire une transmission correcte (carte 27).","Entrez l’ordre ISBAR des lignes de la carte 27 dans la Machine 27.","C’est un nombre de 5 chiffres que la Machine 27 vous donne quand l’ordre est juste.","Code : 29164."],
+"33":["Le pied de page du rapport blanc, la fiche d’hôpital et le mémo donnent les dates.","Commencez par l’appel au 144 : la fiche d’hôpital donne la suite.","Appel au 144, arrivée à l’hôpital, rapport imprimé, disparition de Rochat, décès réel : classez ces cinq événements, puis écrivez leurs lettres.","Ordre : CADBE."],
+"34":["Regardez le début de chaque paragraphe.","Lisez-le de haut en bas.","C’est le contraire de ce que prétend le certificat de décès.","Le mot est VIVANT."]};
 const MACH={
 "02":{t:"Fiche Glasgow",d:"Évaluez le patient et entrez les trois valeurs, dans l’ordre : yeux, verbal, moteur.",l:"Trois chiffres",c:"335",ok:"Évaluation validée. Le patient reprend conscience.\nPiochez la carte 06."},
 "08":{t:"Cadenas de la pochette",d:"Cadenas à 4 chiffres.",l:"Code à 4 chiffres",c:"1303",ok:"Le cadenas s’ouvre.\nPiochez la carte 20."},
@@ -130,7 +130,7 @@ const MACH={
 "33":{t:"Reconstituer la nuit",d:"Entrez l’ordre chronologique des cinq événements, avec leurs lettres, du plus ancien au plus récent.",l:"Cinq lettres",c:"CADBE",ok:"L’enveloppe s’ouvre.\nPiochez la carte 34."},
 "34":{t:"Le mot caché",d:"Un mot se cache dans la lettre.",l:"Le mot",c:"VIVANT",end:1}};
 const PH={
-memo:["Notes tapées par Théo sur son téléphone, au fil de la conversation :","THÉO : « Monsieur Vuilloud ? Théo Berset, je prépare un travail de diplôme sur les ambulances genevoises. Une question sur une vieille intervention. »","JULIEN : « D’où tenez-vous ce nom ? »","THÉO : « Des archives d’un ancien local. Il y a deux rapports qui ne disent pas la même chose. »","JULIEN : « Mon père répétait toujours une phrase… Cette fois, il faut que ça disparaisse définitivement. J’avais seize ans. Je n’ai jamais compris. Venez dans l’arrière-salle. Vous en avez parlé à quelqu’un ? »","THÉO : « Pas encore. »","JULIEN : « L’ambulancier, Rochat, il est parti le lendemain, le 14 mars. Mon père l’a payé pour qu’il disparaisse. Je ne sais rien d’autre. Vous n’auriez pas dû venir. »","Le texte s’arrête net."]};
+memo:["Notes tapées par Théo sur son téléphone, au fil de la conversation :","THÉO : « Monsieur Vuilloud ? Théo Berset, je prépare un travail de diplôme sur les ambulances genevoises. Une question sur une vieille intervention. »","JULIEN : « D’où tenez-vous ce nom ? »","THÉO : « Des archives d’un ancien local. Il y a deux rapports qui ne disent pas la même chose. »","JULIEN : « Mon père répétait toujours une phrase… Cette fois, il faut que ça disparaisse définitivement. J’avais seize ans. Je n’ai jamais compris. Venez dans l’arrière-salle. Vous en avez parlé à quelqu’un ? »","THÉO : « Pas encore. »","JULIEN : « L’ambulancier, Rochat, il a disparu le lendemain, le 14 mars. Mon père l’a payé pour qu’il disparaisse. Je ne sais rien d’autre. Vous n’auriez pas dû venir. »","Le texte s’arrête net."]};
 const FIN=["Un SMS arrive d’un numéro inconnu.","« Tu avais raison, Florian. Depuis le début. Mais tu ne sais toujours pas qui nous a donné l’ordre. »","Le patient est stabilisé. L’affaire de La Forge est entre de bonnes mains. Mais ce numéro…","Piochez la carte 37, puis touchez « Machine 37 » ci-dessous : faites votre transmission aux urgences."];
 const K="salle-enquete-hybride-1";
 const D0={s:0,p:0,pc:0,hc:0,pa:0,h:{},f:{},ph:0,mm:0,bn:"",end:0};
@@ -176,8 +176,8 @@ modal("Indice · carte "+n,b=>{
 const H=HINTS[n];
 if(!H){pr(b,"Pas d’indice pour cette carte. Vérifiez le numéro, ou cherchez sur les cartes déjà posées.");return}
 const l=S.h[n]||0;
-for(let i=0;i<l;i++)pr(b,H[i],"hn"+(i===2?" sol":""));
-if(l<3){const x=el("button","btn",l===0?"Demander un indice":l===2?"Voir la solution":"Un autre indice");x.onclick=()=>{S.h[n]=l+1;S.hc++;save();hint(n)};b.appendChild(x)}})}
+for(let i=0;i<l;i++)pr(b,H[i],"hn"+(i===3?" sol":""));
+if(l<4){const x=el("button","btn"+(l===3?" alt":""),l===0?"Demander un indice":l<3?"Un autre indice":"Vraiment bloqués : voir la solution");let ok=0;x.onclick=()=>{if(l===3&&!ok){ok=1;x.textContent="Confirmer : voir la solution";return}S.h[n]=l+1;S.hc++;save();hint(n)};b.appendChild(x)}})}
 function mach(n){
 if(n==="09")return phone();
 if(n==="31")return memo();
@@ -214,7 +214,7 @@ function revoir(){
 modal("Revoir",b=>{
 const ks=Object.keys(S.h).filter(k=>S.h[k]>0);
 if(!ks.length&&!S.mm)pr(b,"Rien à revoir pour l’instant.");
-ks.forEach(k=>{pr(b,"Carte "+k,"pb");for(let i=0;i<S.h[k];i++)pr(b,HINTS[k][i],"hn"+(i===2?" sol":""))});
+ks.forEach(k=>{pr(b,"Carte "+k,"pb");for(let i=0;i<S.h[k];i++)pr(b,HINTS[k][i],"hn"+(i===3?" sol":""))});
 if(S.mm){const x=el("button","btn alt","Mémo");x.onclick=memo;b.appendChild(x)}})}
 function fin(){
 S.end=1;S.pa=Date.now();save();$("#md").hidden=true;
@@ -230,8 +230,8 @@ scr("end")}
 const TR=[
 ["I","Identification",["Ici F. Maret, ambulance 2. J’amène Mathieu Perrin, 19 ans.","Ici l’ambulance. J’amène un homme, identité inconnue.","Ici l’ambulance de Carouge. J’amène Théo Berset, 23 ans, étudiant.","Ici la régulation. Je vous envoie un patient."],2],
 ["S","Situation",["Retrouvé inconscient dans un parking, Glasgow 11, réveils brefs.","Simple malaise, plus de peur que de mal.","Arrêt cardio-respiratoire, massage en cours.","Ivresse sur la voie publique, il dort."],0],
-["A","Antécédents",["Aucun antécédent, rien à signaler.","Alcool probable, aucun antécédent connu.","Chute accidentelle, seul dans le parking.","Soirée sans alcool à La Forge, dispute avec le patron vers 21h40, retrouvé à 22h47 : pas un accident."],3],
-["É","Évaluation",["Glasgow 15, constantes normales.","Glasgow 11 à la prise en charge, réveils brefs, bilan neurologique nécessaire.","Aucun signe de gravité.","Glasgow 3, pupilles aréactives."],1],
+["B","Antécédents",["Aucun antécédent, rien à signaler.","Alcool probable, aucun antécédent connu.","Chute accidentelle, seul dans le parking.","Soirée sans alcool à La Forge, dispute avec le patron vers 21h40, retrouvé à 22h47 : pas un accident."],3],
+["A","Évaluation",["Glasgow 15, constantes normales.","Glasgow 11 à la prise en charge, réveils brefs, bilan neurologique nécessaire.","Aucun signe de gravité.","Glasgow 3, pupilles aréactives."],1],
 ["R","Recommandation",["Simple observation, pas d’urgence.","Je le dépose et je repars.","Prise en charge aux urgences, bilan complet, et signalement : ce n’est pas un accident.","Renvoyez-le chez lui après un café."],2]];
 function trans(){
 modal("Machine 37 · Transmission aux urgences",b=>{
